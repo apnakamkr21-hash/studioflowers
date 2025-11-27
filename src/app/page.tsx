@@ -112,7 +112,7 @@ export default function Home() {
               {features.map((feature) => (
                 <div
                   key={feature.title}
-                  className="flex items-start gap-4"
+                  className="flex items-start gap-4 p-4 rounded-lg transition-all hover:bg-background/50 hover:shadow-lg hover:scale-105"
                 >
                   <div className="bg-primary/10 p-3 rounded-full">
                     {feature.icon}
