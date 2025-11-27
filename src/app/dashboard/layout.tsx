@@ -51,7 +51,7 @@ function UserMenu() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="/avatars/01.png" alt="User Avatar" />
+            <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="User Avatar" />
             <AvatarFallback>LP</AvatarFallback>
           </Avatar>
         </Button>
