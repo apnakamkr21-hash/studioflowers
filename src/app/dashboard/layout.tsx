@@ -71,13 +71,13 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
       <SidebarInset>
         <header className="flex items-center justify-between p-4 border-b">
            <div className="flex items-center gap-2">
-            {isDashboardHome ? (
-              <SidebarTrigger />
-            ) : (
+            {!isDashboardHome ? (
               <Button variant="ghost" size="icon" onClick={() => router.back()}>
                 <ArrowLeft className="h-5 w-5" />
                 <span className="sr-only">Back</span>
               </Button>
+            ) : (
+               <SidebarTrigger />
             )}
            </div>
           <UserMenu />
