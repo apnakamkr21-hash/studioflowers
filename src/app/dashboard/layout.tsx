@@ -26,8 +26,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowLeft, Globe, Loader } from "lucide-react";
+import { ArrowLeft, Globe, Loader, Moon, Sun } from "lucide-react";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
+import { useTheme } from "next-themes";
 
 
 function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
@@ -103,6 +104,7 @@ export default function DashboardLayout({
 function UserMenu() {
   const router = useRouter();
   const { setLanguage } = useLanguage();
+  const { setTheme } = useTheme()
   
   const handleLogout = () => {
     localStorage.removeItem('subscription_status');
@@ -132,6 +134,20 @@ function UserMenu() {
         <DropdownMenuItem>Profile</DropdownMenuItem>
         <DropdownMenuItem onClick={() => router.push('/subscriptions')}>Billing</DropdownMenuItem>
         <DropdownMenuItem onClick={() => router.push('/settings')}>Settings</DropdownMenuItem>
+        <DropdownMenuSub>
+            <DropdownMenuSubTrigger>
+                <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                <span className="ml-2">Theme</span>
+            </DropdownMenuSubTrigger>
+            <DropdownMenuPortal>
+                <DropdownMenuSubContent>
+                    <DropdownMenuItem onClick={() => setTheme("light")}>Light</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => setTheme("dark")}>Dark</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => setTheme("system")}>System</DropdownMenuItem>
+                </DropdownMenuSubContent>
+            </DropdownMenuPortal>
+        </DropdownMenuSub>
         <DropdownMenuSub>
             <DropdownMenuSubTrigger>
                 <Globe className="mr-2 h-4 w-4" />
