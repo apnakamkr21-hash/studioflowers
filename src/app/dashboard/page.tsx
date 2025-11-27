@@ -19,7 +19,7 @@ import {
   Gem,
   ArrowRight,
   FileText,
-  Star
+  Settings,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/context/language-context";
@@ -69,6 +69,12 @@ export default function DashboardPage() {
       description: t('manageSubscriptionDesc'),
       icon: <Gem className="w-8 h-8 text-primary" />,
       href: "/subscriptions",
+    },
+    {
+      title: t('settings'),
+      description: t('settingsDesc'),
+      icon: <Settings className="w-8 h-8 text-primary" />,
+      href: "/settings",
     },
   ];
 

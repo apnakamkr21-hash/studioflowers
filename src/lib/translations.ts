@@ -18,13 +18,14 @@ export const translations = {
     transactionHistoryDesc: 'Browse all your past purchases and sales.',
     manageSubscription: 'Manage Subscription',
     manageSubscriptionDesc: 'Upgrade your plan or manage billing.',
+    settings: 'Settings',
+    settingsDesc: 'Manage your account and app preferences.',
     open: 'Open',
 
     // Dashboard Nav
     dashboard: 'Dashboard',
     history: 'History',
     subscriptions: 'Subscriptions',
-    settings: 'Settings',
   },
   hi: {
     // Dashboard Page
@@ -44,13 +45,14 @@ export const translations = {
     transactionHistoryDesc: 'अपनी सभी पिछली खरीद और बिक्री ब्राउज़ करें।',
     manageSubscription: 'सदस्यता प्रबंधित करें',
     manageSubscriptionDesc: ' अपनी योजना को अपग्रेड करें या बिलिंग प्रबंधित करें।',
+    settings: 'सेटिंग्स',
+    settingsDesc: 'अपने खाते और एप्लिकेशन प्राथमिकताएं प्रबंधित करें।',
     open: 'खोलें',
 
     // Dashboard Nav
     dashboard: 'डैशबोर्ड',
     history: 'इतिहास',
     subscriptions: 'सदस्यता',
-    settings: 'सेटिंग्स',
   },
   mr: {
     // Dashboard Page
@@ -70,13 +72,14 @@ export const translations = {
     transactionHistoryDesc: 'तुमच्या सर्व मागील खरेदी आणि विक्री ब्राउझ करा.',
     manageSubscription: 'सदस्यता व्यवस्थापित करा',
     manageSubscriptionDesc: 'तुमची योजना श्रेणीसुधारित करा किंवा बिलिंग व्यवस्थापित करा.',
+    settings: 'सेटिंग्ज',
+    settingsDesc: 'तुमचे खाते आणि ॲप प्राधान्ये व्यवस्थापित करा.',
     open: 'उघडा',
 
     // Dashboard Nav
     dashboard: 'डॅशबोर्ड',
     history: 'इतिहास',
     subscriptions: 'सदस्यता',
-    settings: 'सेटिंग्ज',
   },
 };
 
