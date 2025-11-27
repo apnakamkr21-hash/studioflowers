@@ -1,3 +1,6 @@
+
+"use client";
+
 import {
   Table,
   TableHeader,
@@ -13,9 +16,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { FileDown } from "lucide-react";
+import { FileDown, FileText, Sheet } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 const transactions = [
   {
@@ -69,6 +84,15 @@ const transactions = [
 ];
 
 export default function HistoryPage() {
+
+  const handleExport = (format: 'PDF' | 'Excel') => {
+    toast({
+      title: "Exporting Transactions",
+      description: `Your transaction history will be downloaded as a ${format} file.`,
+    });
+    // In a real app, you would trigger the file download here.
+  };
+
   return (
     <div className="flex flex-col gap-8">
       <div>
@@ -87,10 +111,35 @@ export default function HistoryPage() {
               A log of all your purchases and sales.
             </CardDescription>
           </div>
-          <Button variant="outline">
-            <FileDown className="mr-2 h-4 w-4" />
-            Export
-          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="outline">
+                <FileDown className="mr-2 h-4 w-4" />
+                Export
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Choose Export Format</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Select the format you want to download your transaction history in.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <div className="grid grid-cols-2 gap-4 py-4">
+                 <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('PDF')}>
+                    <FileText className="h-6 w-6" />
+                    <span>Download as PDF</span>
+                 </Button>
+                 <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('Excel')}>
+                    <Sheet className="h-6 w-6" />
+                    <span>Download as Excel</span>
+                 </Button>
+              </div>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </CardHeader>
         <CardContent>
           <Table>
