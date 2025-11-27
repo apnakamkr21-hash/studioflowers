@@ -1,6 +1,7 @@
 import PautiUploader from "./pauti-uploader";
+import { Suspense } from "react";
 
-export default function PautiUploadPage() {
+function PautiUploadPageContent() {
   return (
     <div className="flex flex-col gap-8">
        <div>
@@ -14,4 +15,12 @@ export default function PautiUploadPage() {
       <PautiUploader />
     </div>
   );
+}
+
+export default function PautiUploadPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <PautiUploadPageContent />
+    </Suspense>
+  )
 }

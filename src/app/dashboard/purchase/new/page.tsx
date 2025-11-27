@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from 'next/navigation'
 import {
   Card,
   CardContent,
@@ -23,8 +24,42 @@ import { Button } from "@/components/ui/button";
 import { QrCode, UploadCloud } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
-export default function NewPurchasePage() {
+function NewPurchasePageContent() {
+  const searchParams = useSearchParams()
   const [farmer, setFarmer] = useState("");
+  const [quantity, setQuantity] = useState('');
+  const [rate, setRate] = useState('');
+  const [total, setTotal] = useState('Rs 0.00');
+
+  useEffect(() => {
+    const farmerName = searchParams.get('farmerName');
+    const quantityVal = searchParams.get('quantity');
+    const rateVal = searchParams.get('rate');
+
+    if (farmerName && farmerName !== 'N/A') {
+      // A simple way to create a value for the select from the name
+      const farmerId = farmerName.toLowerCase().replace(/\s+/g, '-');
+      setFarmer(farmerId);
+    }
+    if (quantityVal && quantityVal !== 'N/A') {
+        const justNumber = quantityVal.match(/[\d.]+/);
+        if(justNumber) setQuantity(justNumber[0]);
+    }
+    if (rateVal && rateVal !== 'N/A') {
+       const justNumber = rateVal.match(/[\d.]+/);
+       if(justNumber) setRate(justNumber[0]);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    const q = parseFloat(quantity);
+    const r = parseFloat(rate);
+    if (!isNaN(q) && !isNaN(r)) {
+      setTotal(`Rs ${(q * r).toFixed(2)}`);
+    } else {
+      setTotal('Rs 0.00');
+    }
+  }, [quantity, rate]);
 
   const handleQrScan = () => {
     setFarmer("ram-singh");
@@ -99,16 +134,16 @@ export default function NewPurchasePage() {
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
               <Label htmlFor="quantity">Quantity (kg)</Label>
-              <Input id="quantity" type="number" placeholder="e.g., 10" />
+              <Input id="quantity" type="number" placeholder="e.g., 10" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="rate">Rate (per kg)</Label>
-              <Input id="rate" type="number" placeholder="e.g., 150" />
+              <Input id="rate" type="number" placeholder="e.g., 150" value={rate} onChange={(e) => setRate(e.target.value)} />
             </div>
           </div>
            <div className="grid gap-2">
                 <Label htmlFor="total">Total Amount</Label>
-                <Input id="total" type="text" value="Rs 0.00" disabled className="font-medium" />
+                <Input id="total" type="text" value={total} disabled className="font-medium" />
             </div>
              <div className="grid gap-2">
                 <Label htmlFor="pauti-photo">PAUTI Photo (Optional)</Label>
@@ -127,4 +162,12 @@ export default function NewPurchasePage() {
       </Card>
     </div>
   );
+}
+
+export default function NewPurchasePage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <NewPurchasePageContent />
+    </Suspense>
+  )
 }

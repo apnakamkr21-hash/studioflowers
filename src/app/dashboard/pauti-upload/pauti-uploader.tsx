@@ -2,8 +2,7 @@
 
 import { useState, type ChangeEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { UploadCloud, Loader, AlertCircle, FileText, Wand2 } from "lucide-react";
+import { UploadCloud, Loader, AlertCircle, FileText, Wand2, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { extractDataFromPauti } from "@/lib/actions";
@@ -11,6 +10,7 @@ import { type ExtractPautiDataOutput } from "@/ai/flows/extract-pauti-data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from "@/hooks/use-toast";
+import { useRouter } from "next/navigation";
 
 export default function PautiUploader() {
   const [file, setFile] = useState<File | null>(null);
@@ -18,6 +18,8 @@ export default function PautiUploader() {
   const [extractedData, setExtractedData] = useState<ExtractPautiDataOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+  const router = useRouter();
 
   const placeholderImage = PlaceHolderImages.find(img => img.id === 'pauti-upload-placeholder');
 
@@ -27,6 +29,7 @@ export default function PautiUploader() {
       setFile(selectedFile);
       setExtractedData(null);
       setError(null);
+      setSuccess(null);
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreviewUrl(reader.result as string);
@@ -47,23 +50,43 @@ export default function PautiUploader() {
 
     setIsLoading(true);
     setError(null);
+    setSuccess(null);
     setExtractedData(null);
 
     try {
       const result = await extractDataFromPauti(previewUrl);
       if (result.success && result.data) {
         setExtractedData(result.data);
-        toast({
-          title: "Extraction Successful",
-          description: "Data has been extracted from the PAUTI.",
-        });
+        setSuccess("Data has been extracted from the PAUTI.");
       } else {
         setError(result.error || 'An unknown error occurred.');
+        toast({
+            title: "Extraction Failed",
+            description: result.error || 'An unknown error occurred.',
+            variant: "destructive",
+        });
       }
     } catch (err) {
-      setError("Failed to communicate with the server.");
+      const errorMessage = err instanceof Error ? err.message : "Failed to communicate with the server.";
+      setError(errorMessage);
+       toast({
+        title: "Extraction Failed",
+        description: errorMessage,
+        variant: "destructive",
+      });
     } finally {
       setIsLoading(false);
+    }
+  };
+  
+  const handleUseData = () => {
+    if (extractedData) {
+      const query = new URLSearchParams({
+        farmerName: extractedData.farmerName,
+        quantity: extractedData.quantity,
+        rate: extractedData.rate,
+      }).toString();
+      router.push(`/dashboard/purchase/new?${query}`);
     }
   };
 
@@ -133,9 +156,24 @@ export default function PautiUploader() {
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
+          
+          {success && !extractedData && (
+             <Alert variant="default" className="bg-green-100 border-green-200 text-green-900 dark:bg-green-900/20 dark:border-green-800 dark:text-green-200 [&>svg]:text-green-600 dark:[&>svg]:text-green-400">
+              <CheckCircle className="h-4 w-4" />
+              <AlertTitle>Extraction Successful</AlertTitle>
+              <AlertDescription>{success}</AlertDescription>
+            </Alert>
+          )}
 
           {extractedData && (
             <div className="space-y-4">
+               {success && (
+                <Alert variant="default" className="bg-green-100 border-green-200 text-green-900 dark:bg-green-900/20 dark:border-green-800 dark:text-green-200 [&>svg]:text-green-600 dark:[&>svg]:text-green-400">
+                    <CheckCircle className="h-4 w-4" />
+                    <AlertTitle>Extraction Successful</AlertTitle>
+                    <AlertDescription>{success}</AlertDescription>
+                </Alert>
+              )}
               <div className="flex justify-between items-center p-3 bg-secondary rounded-lg">
                 <span className="text-muted-foreground">Farmer Name</span>
                 <span className="font-medium">{extractedData.farmerName}</span>
@@ -148,8 +186,8 @@ export default function PautiUploader() {
                 <span className="text-muted-foreground">Rate</span>
                 <span className="font-medium">{extractedData.rate}</span>
               </div>
-              <Button asChild className="w-full mt-4">
-                <Link href="/dashboard/purchase/new">Use this Data</Link>
+              <Button onClick={handleUseData} className="w-full mt-4">
+                Use this Data
               </Button>
             </div>
           )}
