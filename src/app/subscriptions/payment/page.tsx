@@ -24,6 +24,9 @@ function PaymentPageContent() {
   const price = searchParams.get('price') || '0';
   const upiId = 'harshadshewale213@okhdfcbank';
 
+  const upiData = `upi://pay?pa=${upiId}&pn=FlowerFlow&am=${price}&cu=INR`;
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(upiData)}`;
+
   const handleCopyUpi = () => {
     navigator.clipboard.writeText(upiId);
     toast({
@@ -68,7 +71,7 @@ function PaymentPageContent() {
                   Scan the QR code or copy the UPI ID into your payment app.
                 </p>
                 <div className="flex justify-center">
-                     <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=harshadshewale213@okhdfcbank%26pn=FlowerFlow%26am=0%26cu=INR" alt="UPI QR Code" className="rounded-md border p-1" />
+                     <img src={qrCodeUrl} alt="UPI QR Code" className="rounded-md border p-1" />
                 </div>
                 <div className="relative">
                   <p className="p-2 bg-muted rounded-md text-center font-mono text-sm break-all">
