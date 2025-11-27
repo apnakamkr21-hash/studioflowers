@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, Leaf, Zap, BrainCircuit, Star } from "lucide-react";
@@ -43,13 +44,17 @@ export default function Home() {
         <Link href="#" className="flex items-center justify-center">
           <Logo />
         </Link>
-        <nav className="ml-auto flex gap-4 sm:gap-6">
-          <Link
-            href="/dashboard"
-            className="text-sm font-medium hover:underline underline-offset-4"
-          >
-            Login
-          </Link>
+        <nav className="ml-auto flex items-center gap-4 sm:gap-6">
+          <Button variant="ghost" asChild>
+            <Link href="/dashboard">
+              Login
+            </Link>
+          </Button>
+           <Button variant="outline" asChild>
+            <Link href="/dashboard">
+              Create new account
+            </Link>
+          </Button>
           <Button asChild>
             <Link href="/dashboard">Get Started</Link>
           </Button>
