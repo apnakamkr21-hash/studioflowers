@@ -1,6 +1,8 @@
 
 "use client";
 
+import jsPDF from "jspdf";
+import autoTable from 'jspdf-autotable';
 import {
   Table,
   TableHeader,
@@ -86,11 +88,50 @@ const transactions = [
 export default function HistoryPage() {
 
   const handleExport = (format: 'PDF' | 'Excel') => {
+    if (format === 'Excel') {
+      downloadCsv();
+    } else if (format === 'PDF') {
+      downloadPdf();
+    }
+  };
+
+  const downloadCsv = () => {
+    const headers = ['Date', 'Type', 'Farmer/Vendor', 'Status', 'Amount (Rs)'];
+    const rows = transactions.map(trx => 
+      [trx.date, trx.type, trx.party, trx.status, trx.amount.toFixed(2)].join(',')
+    );
+    const csvContent = "data:text/csv;charset=utf-8," 
+      + [headers.join(','), ...rows].join('\n');
+      
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "transaction_history.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     toast({
       title: "Exporting Transactions",
-      description: `Your transaction history will be downloaded as a ${format} file.`,
+      description: "Your transaction history has been downloaded as a CSV file.",
     });
-    // In a real app, you would trigger the file download here.
+  };
+
+  const downloadPdf = () => {
+    const doc = new jsPDF();
+    doc.setFontSize(18);
+    doc.text("Transaction History", 14, 22);
+    
+    autoTable(doc, {
+      head: [['Date', 'Type', 'Farmer/Vendor', 'Status', 'Amount (Rs)']],
+      body: transactions.map(trx => [trx.date, trx.type, trx.party, trx.status, `Rs${trx.amount.toFixed(2)}`]),
+      startY: 30,
+    });
+
+    doc.save("transaction_history.pdf");
+    toast({
+      title: "Exporting Transactions",
+      description: "Your transaction history has been downloaded as a PDF file.",
+    });
   };
 
   return (
@@ -126,14 +167,18 @@ export default function HistoryPage() {
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <div className="grid grid-cols-2 gap-4 py-4">
-                 <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('PDF')}>
-                    <FileText className="h-6 w-6" />
-                    <span>Download as PDF</span>
-                 </Button>
-                 <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('Excel')}>
-                    <Sheet className="h-6 w-6" />
-                    <span>Download as Excel</span>
-                 </Button>
+                 <AlertDialogAction asChild>
+                    <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('PDF')}>
+                        <FileText className="h-6 w-6" />
+                        <span>Download as PDF</span>
+                    </Button>
+                 </AlertDialogAction>
+                 <AlertDialogAction asChild>
+                    <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('Excel')}>
+                        <Sheet className="h-6 w-6" />
+                        <span>Download as Excel</span>
+                    </Button>
+                  </AlertDialogAction>
               </div>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
