@@ -5,6 +5,7 @@ import {
   CardTitle,
   CardDescription,
   CardContent,
+  CardFooter,
 } from "@/components/ui/card";
 import {
   Sprout,
@@ -81,8 +82,8 @@ export default function DashboardPage() {
             key={feature.href}
             className="flex flex-col justify-between hover:shadow-lg transition-shadow"
           >
-            <CardHeader>
-              <div className="flex items-center gap-4">
+            <CardHeader className="flex-1">
+              <div className="flex items-start gap-4">
                 {feature.icon}
                 <div>
                   <CardTitle className="font-headline">{feature.title}</CardTitle>
@@ -90,14 +91,14 @@ export default function DashboardPage() {
                 </div>
               </div>
             </CardHeader>
-            <CardContent>
-              <Button asChild variant="outline" className="w-full">
+            <CardFooter>
+              <Button asChild variant="link" className="p-0 h-auto ml-auto">
                 <Link href={feature.href}>
-                  Go to {feature.title}
+                  Open
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Link>
               </Button>
-            </CardContent>
+            </CardFooter>
           </Card>
         ))}
       </div>
