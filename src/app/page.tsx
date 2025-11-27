@@ -41,7 +41,7 @@ export default function Home() {
         </Link>
         <nav className="ml-auto flex items-center gap-4 sm:gap-6">
           <Button variant="ghost" asChild>
-            <Link href="/dashboard">
+            <Link href="/login">
               Login
             </Link>
           </Button>

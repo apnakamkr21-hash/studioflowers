@@ -28,7 +28,7 @@ export default function CreateAccountPage() {
             description: "You can now log in with your new account.",
         });
         // Redirect to login or dashboard after a delay
-        setTimeout(() => router.push('/dashboard'), 2000);
+        setTimeout(() => router.push('/login'), 2000);
     }
 
   return (
@@ -70,12 +70,16 @@ export default function CreateAccountPage() {
                 <Label htmlFor="market">Preferred Market</Label>
                 <Input id="market" placeholder="e.g., Gultekdi Mandi, Pune" />
             </div>
+             <div className="grid gap-2">
+                <Label htmlFor="password">Set Password</Label>
+                <Input id="password" type="password" />
+            </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <Button className="w-full" onClick={handleCreateAccount}>Create Account</Button>
            <p className="text-xs text-muted-foreground">
                 Already have an account?{" "}
-                <Link href="/dashboard" className="text-primary hover:underline">
+                <Link href="/login" className="text-primary hover:underline">
                     Log In
                 </Link>
             </p>
