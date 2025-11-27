@@ -1,0 +1,130 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  CardFooter,
+} from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { QrCode, UploadCloud } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
+
+export default function NewPurchasePage() {
+  const [farmer, setFarmer] = useState("");
+
+  const handleQrScan = () => {
+    setFarmer("ram-singh");
+    toast({
+      title: "QR Code Scanned",
+      description: "Farmer 'Ram Singh' has been selected.",
+    });
+  };
+  
+  const handleSave = () => {
+     toast({
+      title: "Purchase Saved",
+      description: "The new purchase has been recorded successfully.",
+    });
+  }
+
+  return (
+    <div className="flex flex-col gap-8">
+      <div>
+        <h1 className="text-3xl font-bold font-headline tracking-tight">
+          Record New Purchase
+        </h1>
+        <p className="text-muted-foreground">
+          Enter the details of the flower purchase from a farmer.
+        </p>
+      </div>
+
+      <Card className="max-w-2xl mx-auto w-full">
+        <CardHeader>
+          <CardTitle className="font-headline">Purchase Details</CardTitle>
+          <CardDescription>
+            You can also{" "}
+            <Link href="/dashboard/pauti-upload" className="text-primary underline">
+              upload a PAUTI
+            </Link>{" "}
+            to fill this automatically.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-6">
+          <div className="grid gap-4">
+            <Label htmlFor="farmer">Farmer</Label>
+            <div className="flex gap-2">
+              <Select value={farmer} onValueChange={setFarmer}>
+                <SelectTrigger id="farmer">
+                  <SelectValue placeholder="Select a farmer" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ram-singh">Ram Singh</SelectItem>
+                  <SelectItem value="shyam-farms">Shyam Farms</SelectItem>
+                  <SelectItem value="ganga-nursery">Ganga Nursery</SelectItem>
+                </SelectContent>
+              </Select>
+              <Button variant="outline" size="icon" onClick={handleQrScan} aria-label="Scan Farmer QR Code">
+                <QrCode className="h-5 w-5" />
+              </Button>
+            </div>
+          </div>
+          <div className="grid gap-4">
+            <Label htmlFor="flower">Flower Type</Label>
+            <Select>
+              <SelectTrigger id="flower">
+                <SelectValue placeholder="Select flower type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="rose">Rose</SelectItem>
+                <SelectItem value="marigold">Marigold</SelectItem>
+                <SelectItem value="lily">Lily</SelectItem>
+                <SelectItem value="jasmine">Jasmine</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="quantity">Quantity (kg)</Label>
+              <Input id="quantity" type="number" placeholder="e.g., 10" />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="rate">Rate (per kg)</Label>
+              <Input id="rate" type="number" placeholder="e.g., 150" />
+            </div>
+          </div>
+           <div className="grid gap-2">
+                <Label htmlFor="total">Total Amount</Label>
+                <Input id="total" type="text" value="₹ 0.00" disabled className="font-medium" />
+            </div>
+             <div className="grid gap-2">
+                <Label htmlFor="pauti-photo">PAUTI Photo (Optional)</Label>
+                <Button variant="outline" asChild>
+                    <label htmlFor="pauti-upload-input" className="cursor-pointer">
+                        <UploadCloud className="mr-2 h-4 w-4" />
+                        Attach Photo
+                        <input id="pauti-upload-input" type="file" className="sr-only" />
+                    </label>
+                </Button>
+            </div>
+        </CardContent>
+        <CardFooter>
+          <Button className="w-full" onClick={handleSave}>Save Purchase</Button>
+        </CardFooter>
+      </Card>
+    </div>
+  );
+}
