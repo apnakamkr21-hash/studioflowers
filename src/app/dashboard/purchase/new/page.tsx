@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams, useRouter } from 'next/navigation'
 import {
   Card,
   CardContent,
@@ -24,12 +25,21 @@ import { Button } from "@/components/ui/button";
 import { QrCode, UploadCloud } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
+const farmerOptions = [
+  { value: "ram-singh", label: "Ram Singh" },
+  { value: "shyam-farms", label: "Shyam Farms" },
+  { value: "ganga-nursery", label: "Ganga Nursery" },
+];
+
 function NewPurchasePageContent() {
-  const searchParams = useSearchParams()
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const [farmer, setFarmer] = useState("");
+  const [flower, setFlower] = useState("");
   const [quantity, setQuantity] = useState('');
   const [rate, setRate] = useState('');
   const [total, setTotal] = useState('Rs 0.00');
+  const [totalAmount, setTotalAmount] = useState(0);
 
   useEffect(() => {
     const farmerName = searchParams.get('farmerName');
@@ -37,7 +47,6 @@ function NewPurchasePageContent() {
     const rateVal = searchParams.get('rate');
 
     if (farmerName && farmerName !== 'N/A') {
-      // A simple way to create a value for the select from the name
       const farmerId = farmerName.toLowerCase().replace(/\s+/g, '-');
       setFarmer(farmerId);
     }
@@ -55,9 +64,12 @@ function NewPurchasePageContent() {
     const q = parseFloat(quantity);
     const r = parseFloat(rate);
     if (!isNaN(q) && !isNaN(r)) {
-      setTotal(`Rs ${(q * r).toFixed(2)}`);
+      const newTotal = q * r;
+      setTotal(`Rs ${newTotal.toFixed(2)}`);
+      setTotalAmount(newTotal);
     } else {
       setTotal('Rs 0.00');
+      setTotalAmount(0);
     }
   }, [quantity, rate]);
 
@@ -70,10 +82,36 @@ function NewPurchasePageContent() {
   };
   
   const handleSave = () => {
-     toast({
+     if (!farmer || !flower || !quantity || !rate) {
+        toast({
+            title: "Missing Information",
+            description: "Please fill out all fields before saving.",
+            variant: "destructive"
+        });
+        return;
+    }
+
+    const existingTransactions = JSON.parse(localStorage.getItem('transactions') || '[]');
+    const selectedFarmer = farmerOptions.find(f => f.value === farmer);
+
+    const newTransaction = {
+        id: `TRX${String(existingTransactions.length + 1).padStart(3, '0')}`,
+        date: new Date().toISOString().split('T')[0],
+        type: "Purchase",
+        party: selectedFarmer?.label || 'Unknown Farmer',
+        amount: totalAmount,
+        status: "Completed",
+    };
+
+    const updatedTransactions = [...existingTransactions, newTransaction];
+    localStorage.setItem('transactions', JSON.stringify(updatedTransactions));
+    
+    toast({
       title: "Purchase Saved",
       description: "The new purchase has been recorded successfully.",
     });
+
+    router.push('/dashboard/history');
   }
 
   return (
@@ -107,9 +145,9 @@ function NewPurchasePageContent() {
                   <SelectValue placeholder="Select a farmer" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ram-singh">Ram Singh</SelectItem>
-                  <SelectItem value="shyam-farms">Shyam Farms</SelectItem>
-                  <SelectItem value="ganga-nursery">Ganga Nursery</SelectItem>
+                  {farmerOptions.map(option => (
+                    <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <Button variant="outline" size="icon" onClick={handleQrScan} aria-label="Scan Farmer QR Code">
@@ -119,7 +157,7 @@ function NewPurchasePageContent() {
           </div>
           <div className="grid gap-4">
             <Label htmlFor="flower">Flower Type</Label>
-            <Select>
+            <Select value={flower} onValueChange={setFlower}>
               <SelectTrigger id="flower">
                 <SelectValue placeholder="Select flower type" />
               </SelectTrigger>

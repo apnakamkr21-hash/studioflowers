@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState, useEffect } from "react";
 import jsPDF from "jspdf";
 import autoTable from 'jspdf-autotable';
 import {
@@ -31,10 +32,10 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { FileDown, FileText, Sheet } from "lucide-react";
+import { FileDown, FileText, Sheet, Trash2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
-const transactions = [
+const initialTransactions = [
   {
     id: "TRX001",
     date: "2023-06-23",
@@ -86,6 +87,17 @@ const transactions = [
 ];
 
 export default function HistoryPage() {
+  const [transactions, setTransactions] = useState<any[]>([]);
+
+  useEffect(() => {
+    const storedTransactions = localStorage.getItem('transactions');
+    if (storedTransactions) {
+      setTransactions(JSON.parse(storedTransactions));
+    } else {
+      setTransactions(initialTransactions);
+      localStorage.setItem('transactions', JSON.stringify(initialTransactions));
+    }
+  }, []);
 
   const handleExport = (format: 'PDF' | 'Excel') => {
     if (format === 'Excel') {
@@ -134,6 +146,16 @@ export default function HistoryPage() {
     });
   };
 
+  const clearHistory = () => {
+    localStorage.removeItem('transactions');
+    setTransactions(initialTransactions);
+    localStorage.setItem('transactions', JSON.stringify(initialTransactions));
+    toast({
+        title: "History Cleared",
+        description: "Transaction history has been reset to the default."
+    })
+  }
+
   return (
     <div className="flex flex-col gap-8">
       <div>
@@ -152,39 +174,45 @@ export default function HistoryPage() {
               A log of all your purchases and sales.
             </CardDescription>
           </div>
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="outline">
-                <FileDown className="mr-2 h-4 w-4" />
-                Export
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Choose Export Format</AlertDialogTitle>
-                <AlertDialogDescription>
-                  Select the format you want to download your transaction history in.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <div className="grid grid-cols-2 gap-4 py-4">
-                 <AlertDialogAction asChild>
-                    <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('PDF')}>
-                        <FileText className="h-6 w-6" />
-                        <span>Download as PDF</span>
-                    </Button>
-                 </AlertDialogAction>
-                 <AlertDialogAction asChild>
-                    <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('Excel')}>
-                        <Sheet className="h-6 w-6" />
-                        <span>Download as Excel</span>
-                    </Button>
-                  </AlertDialogAction>
-              </div>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+          <div className="flex gap-2">
+            <Button variant="destructive" size="icon" onClick={clearHistory}>
+              <Trash2 className="h-4 w-4" />
+              <span className="sr-only">Clear History</span>
+            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="outline">
+                  <FileDown className="mr-2 h-4 w-4" />
+                  Export
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Choose Export Format</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Select the format you want to download your transaction history in.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <div className="grid grid-cols-2 gap-4 py-4">
+                   <AlertDialogAction asChild>
+                      <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('PDF')}>
+                          <FileText className="h-6 w-6" />
+                          <span>Download as PDF</span>
+                      </Button>
+                   </AlertDialogAction>
+                   <AlertDialogAction asChild>
+                      <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => handleExport('Excel')}>
+                          <Sheet className="h-6 w-6" />
+                          <span>Download as Excel</span>
+                      </Button>
+                    </AlertDialogAction>
+                </div>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
         </CardHeader>
         <CardContent>
           <Table>
@@ -198,7 +226,7 @@ export default function HistoryPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {transactions.map((trx) => (
+              {transactions.length > 0 ? transactions.map((trx) => (
                 <TableRow key={trx.id}>
                   <TableCell>{trx.date}</TableCell>
                   <TableCell>
@@ -227,7 +255,13 @@ export default function HistoryPage() {
                     Rs{trx.amount.toFixed(2)}
                   </TableCell>
                 </TableRow>
-              ))}
+              )) : (
+                <TableRow>
+                  <TableCell colSpan={5} className="text-center h-24">
+                    No transactions yet.
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </CardContent>
