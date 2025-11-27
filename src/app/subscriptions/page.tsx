@@ -1,5 +1,7 @@
+
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import {
   Card,
   CardContent,
@@ -16,11 +18,12 @@ const plans = [
     period: "/month",
     description: "For individuals getting started.",
     features: [
-      "Record unlimited purchases",
-      "PAUTI Photo Upload (10/month)",
-      "Basic purchase history",
+      "Purchase entry",
+      "PAUTI upload",
+      "History storage"
     ],
     cta: "Choose Basic",
+    href: "/subscriptions/payment?plan=Basic&price=300"
   },
   {
     name: "Pro",
@@ -31,10 +34,10 @@ const plans = [
       "Everything in Basic",
       "Vendor-side billing",
       "Automatic commission calculator",
-      "AI PAUTI Extraction (50/month)",
     ],
     cta: "Choose Pro",
     popular: true,
+    href: "/subscriptions/payment?plan=Pro&price=499"
   },
   {
     name: "Premium",
@@ -43,27 +46,28 @@ const plans = [
     description: "For power users and businesses.",
     features: [
       "Everything in Pro",
-      "Advanced analytics & reports",
-      "Unlimited AI PAUTI Extractions",
-      "Export data to PDF/Excel",
+      "Monthly analytics",
+      "Unlimited cloud storage",
+      "Export PDF/Excel",
     ],
     cta: "Choose Premium",
+    href: "/subscriptions/payment?plan=Premium&price=799"
   },
 ];
 
 export default function SubscriptionsPage() {
   return (
-    <div className="flex flex-col gap-8 items-center">
-      <div className="text-center">
+    <div className="flex flex-col gap-8 items-center min-h-screen bg-background w-full py-12">
+      <div className="text-center px-4">
         <h1 className="text-3xl font-bold font-headline tracking-tight sm:text-4xl">
           Choose the Right Plan for You
         </h1>
         <p className="mt-2 text-muted-foreground">
-          Simple, transparent pricing. No hidden fees.
+          Simple, transparent pricing. No hidden fees. An active subscription is required to use the app.
         </p>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl w-full">
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl w-full px-4">
         {plans.map((plan) => (
           <Card
             key={plan.name}
@@ -88,12 +92,18 @@ export default function SubscriptionsPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" variant={plan.popular ? "default" : "outline"}>
-                {plan.cta}
-              </Button>
+                <Button asChild className="w-full" variant={plan.popular ? "default" : "outline"}>
+                    <Link href={plan.href}>
+                        {plan.cta}
+                    </Link>
+                </Button>
             </CardFooter>
           </Card>
         ))}
+      </div>
+       <div className="text-center text-muted-foreground text-sm px-4">
+          <p>You will be logged out if your plan expires or if auto-pay is disabled.</p>
+          <p>You can manage your subscription settings after purchasing a plan.</p>
       </div>
     </div>
   );

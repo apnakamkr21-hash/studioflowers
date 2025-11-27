@@ -1,3 +1,5 @@
+
+"use client"
 import {
   SidebarProvider,
   Sidebar,
@@ -18,12 +20,41 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Loader } from "lucide-react";
+
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    // In a real app, you would fetch this from your backend.
+    // We'll simulate it with localStorage for this prototype.
+    const subscriptionStatus = localStorage.getItem('subscription_status');
+    if (subscriptionStatus !== 'active') {
+      router.push('/subscriptions');
+    } else {
+      setIsSubscribed(true);
+    }
+  }, [router]);
+
+  if (isSubscribed === null) {
+      return (
+        <div className="flex h-screen w-full items-center justify-center bg-background">
+          <div className="flex flex-col items-center gap-4">
+            <Loader className="h-8 w-8 animate-spin text-primary" />
+            <p className="text-muted-foreground">Checking subscription status...</p>
+          </div>
+        </div>
+      );
+  }
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -46,6 +77,14 @@ export default function DashboardLayout({
 }
 
 function UserMenu() {
+  const router = useRouter();
+  
+  const handleLogout = () => {
+    // Simulate logout and clearing subscription
+    localStorage.removeItem('subscription_status');
+    router.push('/');
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -67,10 +106,10 @@ function UserMenu() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem>Profile</DropdownMenuItem>
-        <DropdownMenuItem>Billing</DropdownMenuItem>
-        <DropdownMenuItem>Settings</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => router.push('/subscriptions')}>Billing</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => router.push('/settings')}>Settings</DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>Log out</DropdownMenuItem>
+        <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
