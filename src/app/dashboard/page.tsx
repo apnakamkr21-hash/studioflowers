@@ -87,7 +87,7 @@ export default function DashboardPage() {
         {featureCards.map((feature) => (
           <Card
             key={feature.title}
-            className="flex flex-col justify-between hover:shadow-lg transition-shadow"
+            className="flex flex-col justify-between hover:shadow-lg transition-all active:scale-95"
           >
             <CardHeader className="flex-1">
               <div className="flex items-start gap-4">
