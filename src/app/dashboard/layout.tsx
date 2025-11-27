@@ -25,14 +25,15 @@ import {
   DropdownMenuPortal,
 } from "@/components/ui/dropdown-menu";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Globe, Loader } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowLeft, Globe, Loader } from "lucide-react";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
 
 
 function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
   const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const subscriptionStatus = localStorage.getItem('subscription_status');
@@ -53,6 +54,8 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
         </div>
       );
   }
+  
+  const isDashboardHome = pathname === '/dashboard';
 
   return (
     <SidebarProvider>
@@ -66,7 +69,16 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset>
         <header className="flex items-center justify-between p-4 border-b">
-          <SidebarTrigger />
+           <div className="flex items-center gap-2">
+            {isDashboardHome ? (
+              <SidebarTrigger />
+            ) : (
+              <Button variant="ghost" size="icon" onClick={() => router.back()}>
+                <ArrowLeft className="h-5 w-5" />
+                <span className="sr-only">Back</span>
+              </Button>
+            )}
+           </div>
           <UserMenu />
         </header>
         <main className="p-4 md:p-6 lg:p-8">{children}</main>

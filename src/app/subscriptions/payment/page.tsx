@@ -12,7 +12,7 @@ import {
   CardFooter,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, Copy, CreditCard, Landmark } from 'lucide-react';
+import { CheckCircle, Copy, CreditCard, Landmark, ArrowLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { toast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
@@ -42,7 +42,13 @@ function PaymentPageContent() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-background p-4">
+    <div className="flex flex-col justify-center items-center min-h-screen bg-background p-4">
+        <div className="w-full max-w-md">
+             <Button variant="ghost" onClick={() => router.back()} className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back
+            </Button>
+        </div>
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="font-headline text-2xl">Complete Your Payment</CardTitle>

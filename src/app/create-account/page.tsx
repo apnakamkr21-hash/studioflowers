@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import Logo from "@/components/logo";
+import { ArrowLeft } from "lucide-react";
 
 export default function CreateAccountPage() {
     const router = useRouter();
@@ -31,7 +32,13 @@ export default function CreateAccountPage() {
     }
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-background p-4">
+    <div className="flex flex-col items-center min-h-screen bg-background p-4">
+        <div className="w-full max-w-md">
+            <Button variant="ghost" onClick={() => router.back()} className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back
+            </Button>
+        </div>
        <Card className="w-full max-w-md">
         <CardHeader className="text-center">
             <div className="mx-auto w-fit mb-4">

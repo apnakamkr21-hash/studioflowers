@@ -1,5 +1,6 @@
 
-import { Check } from "lucide-react";
+'use client';
+import { Check, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {
@@ -10,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useRouter } from "next/navigation";
 
 const plans = [
   {
@@ -56,8 +58,16 @@ const plans = [
 ];
 
 export default function SubscriptionsPage() {
+  const router = useRouter();
+
   return (
     <div className="flex flex-col gap-8 items-center min-h-screen bg-background w-full py-12">
+      <div className="w-full max-w-5xl px-4">
+        <Button variant="ghost" onClick={() => router.back()} className="mb-4">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back
+        </Button>
+      </div>
       <div className="text-center px-4">
         <h1 className="text-3xl font-bold font-headline tracking-tight sm:text-4xl">
           Choose the Right Plan for You
