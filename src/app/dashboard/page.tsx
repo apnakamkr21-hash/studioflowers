@@ -14,6 +14,7 @@ import {
   History,
   Gem,
   ArrowRight,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -35,6 +36,12 @@ const featureCards = [
     description: "Extract data from a PAUTI photo using AI.",
     icon: <UploadCloud className="w-8 h-8 text-primary" />,
     href: "/dashboard/pauti-upload",
+  },
+  {
+    title: "Digital PAUTI",
+    description: "Generate and manage digital bills instantly.",
+    icon: <FileText className="w-8 h-8 text-primary" />,
+    href: "#",
   },
   {
     title: "Analytics",
@@ -68,7 +75,7 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {featureCards.map((feature) => (
           <Card
             key={feature.href}
