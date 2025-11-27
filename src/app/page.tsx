@@ -12,11 +12,6 @@ export default function Home() {
 
   const features = [
     {
-      icon: <Star className="w-6 h-6 text-primary" />,
-      title: "New Feature",
-      description: "Describe the new feature here.",
-    },
-    {
       icon: <Zap className="w-6 h-6 text-primary" />,
       title: "Digital PAUTI",
       description: "Generate digital bills instantly. No more paperwork.",
@@ -51,7 +46,7 @@ export default function Home() {
             </Link>
           </Button>
            <Button variant="outline" asChild>
-            <Link href="/dashboard">
+            <Link href="/create-account">
               Create new account
             </Link>
           </Button>
