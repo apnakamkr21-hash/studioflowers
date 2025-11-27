@@ -108,7 +108,7 @@ export default function NewPurchasePage() {
           </div>
            <div className="grid gap-2">
                 <Label htmlFor="total">Total Amount</Label>
-                <Input id="total" type="text" value="₹ 0.00" disabled className="font-medium" />
+                <Input id="total" type="text" value="Rs 0.00" disabled className="font-medium" />
             </div>
              <div className="grid gap-2">
                 <Label htmlFor="pauti-photo">PAUTI Photo (Optional)</Label>

@@ -79,7 +79,7 @@ export default function NewSalePage() {
           </div>
            <div className="grid gap-2">
                 <Label htmlFor="total">Total Sale Amount</Label>
-                <Input id="total" type="text" value="₹ 0.00" disabled className="font-medium" />
+                <Input id="total" type="text" value="Rs 0.00" disabled className="font-medium" />
             </div>
             
             <Separator />
@@ -92,7 +92,7 @@ export default function NewSalePage() {
                 </div>
                 <div className="flex justify-between items-center">
                     <span className="text-sm text-muted-foreground">Calculated Commission</span>
-                    <span className="text-sm font-medium">₹ 0.00</span>
+                    <span className="text-sm font-medium">Rs 0.00</span>
                 </div>
             </div>
         </CardContent>

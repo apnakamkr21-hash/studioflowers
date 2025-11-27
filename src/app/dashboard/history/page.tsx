@@ -130,7 +130,7 @@ export default function HistoryPage() {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    ₹{trx.amount.toFixed(2)}
+                    Rs{trx.amount.toFixed(2)}
                   </TableCell>
                 </TableRow>
               ))}

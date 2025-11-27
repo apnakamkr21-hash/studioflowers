@@ -12,7 +12,7 @@ import {
 const plans = [
   {
     name: "Basic",
-    price: "₹300",
+    price: "Rs300",
     period: "/month",
     description: "For individuals getting started.",
     features: [
@@ -24,7 +24,7 @@ const plans = [
   },
   {
     name: "Pro",
-    price: "₹499",
+    price: "Rs499",
     period: "/month",
     description: "For professionals who need more power.",
     features: [
@@ -38,7 +38,7 @@ const plans = [
   },
   {
     name: "Premium",
-    price: "₹799",
+    price: "Rs799",
     period: "/month",
     description: "For power users and businesses.",
     features: [

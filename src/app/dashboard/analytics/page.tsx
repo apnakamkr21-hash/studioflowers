@@ -63,7 +63,7 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="font-headline">Monthly Spending</CardTitle>
-            <CardDescription>Total purchases per month (in ₹)</CardDescription>
+            <CardDescription>Total purchases per month (in Rs)</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
@@ -75,7 +75,7 @@ export default function AnalyticsPage() {
                   tickMargin={10}
                   axisLine={false}
                 />
-                 <YAxis tickLine={false} axisLine={false} tickFormatter={(value) => `₹${value / 1000}k`} />
+                 <YAxis tickLine={false} axisLine={false} tickFormatter={(value) => `Rs${value / 1000}k`} />
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <Bar dataKey="spending" fill="var(--color-spending)" radius={4} />
               </BarChart>
@@ -86,14 +86,14 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="font-headline">Profit & Commission</CardTitle>
-            <CardDescription>Your earnings over time (in ₹)</CardDescription>
+            <CardDescription>Your earnings over time (in Rs)</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
                 <LineChart data={profitCommissionData} accessibilityLayer>
                     <CartesianGrid vertical={false} />
                     <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} />
-                    <YAxis tickLine={false} axisLine={false} tickFormatter={(value) => `₹${value / 1000}k`} />
+                    <YAxis tickLine={false} axisLine={false} tickFormatter={(value) => `Rs${value / 1000}k`} />
                     <ChartTooltip content={<ChartTooltipContent />} />
                     <ChartLegend content={<ChartLegendContent />} />
                     <Line type="monotone" dataKey="profit" stroke="var(--color-profit)" strokeWidth={2} dot={false} />
