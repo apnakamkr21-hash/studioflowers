@@ -1,3 +1,6 @@
+
+"use client";
+
 import Link from "next/link";
 import {
   Card,
@@ -16,70 +19,74 @@ import {
   Gem,
   ArrowRight,
   FileText,
+  Star
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const featureCards = [
-  {
-    title: "New Purchase",
-    description: "Record a new flower purchase from a farmer.",
-    icon: <Sprout className="w-8 h-8 text-primary" />,
-    href: "/dashboard/purchase/new",
-  },
-  {
-    title: "New Sale",
-    description: "Create a sale to a vendor and calculate commission.",
-    icon: <Tag className="w-8 h-8 text-primary" />,
-    href: "/dashboard/sales/new",
-  },
-  {
-    title: "Upload PAUTI",
-    description: "Extract data from a PAUTI photo using AI.",
-    icon: <UploadCloud className="w-8 h-8 text-primary" />,
-    href: "/dashboard/pauti-upload",
-  },
-  {
-    title: "Digital PAUTI",
-    description: "Generate and manage digital bills instantly.",
-    icon: <FileText className="w-8 h-8 text-primary" />,
-    href: "#",
-  },
-  {
-    title: "Analytics",
-    description: "View your business performance and insights.",
-    icon: <BarChartBig className="w-8 h-8 text-primary" />,
-    href: "/dashboard/analytics",
-  },
-  {
-    title: "Transaction History",
-    description: "Browse all your past purchases and sales.",
-    icon: <History className="w-8 h-8 text-primary" />,
-    href: "/dashboard/history",
-  },
-  {
-    title: "Manage Subscription",
-    description: "Upgrade your plan or manage billing.",
-    icon: <Gem className="w-8 h-8 text-primary" />,
-    href: "/subscriptions",
-  },
-];
+import { useTranslation } from "@/context/language-context";
 
 export default function DashboardPage() {
+  const { t } = useTranslation();
+  
+  const featureCards = [
+    {
+      title: t('newPurchase'),
+      description: t('newPurchaseDesc'),
+      icon: <Sprout className="w-8 h-8 text-primary" />,
+      href: "/dashboard/purchase/new",
+    },
+    {
+      title: t('newSale'),
+      description: t('newSaleDesc'),
+      icon: <Tag className="w-8 h-8 text-primary" />,
+      href: "/dashboard/sales/new",
+    },
+    {
+      title: t('uploadPauti'),
+      description: t('uploadPautiDesc'),
+      icon: <UploadCloud className="w-8 h-8 text-primary" />,
+      href: "/dashboard/pauti-upload",
+    },
+    {
+      title: t('digitalPauti'),
+      description: t('digitalPautiDesc'),
+      icon: <FileText className="w-8 h-8 text-primary" />,
+      href: "#",
+    },
+    {
+      title: t('analytics'),
+      description: t('analyticsDesc'),
+      icon: <BarChartBig className="w-8 h-8 text-primary" />,
+      href: "/dashboard/analytics",
+    },
+    {
+      title: t('transactionHistory'),
+      description: t('transactionHistoryDesc'),
+      icon: <History className="w-8 h-8 text-primary" />,
+      href: "/dashboard/history",
+    },
+     {
+      title: t('manageSubscription'),
+      description: t('manageSubscriptionDesc'),
+      icon: <Gem className="w-8 h-8 text-primary" />,
+      href: "/subscriptions",
+    },
+  ];
+
   return (
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">
-          Welcome Back, Purchaser!
+          {t('welcomeBack')}
         </h1>
         <p className="text-muted-foreground">
-          Here's a quick overview of your business actions.
+          {t('welcomeSubtext')}
         </p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {featureCards.map((feature) => (
           <Card
-            key={feature.href}
+            key={feature.title}
             className="flex flex-col justify-between hover:shadow-lg transition-shadow"
           >
             <CardHeader className="flex-1">
@@ -94,7 +101,7 @@ export default function DashboardPage() {
             <CardFooter>
               <Button asChild variant="link" className="p-0 h-auto ml-auto">
                 <Link href={feature.href}>
-                  Open
+                  {t('open')}
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Link>
               </Button>

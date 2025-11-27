@@ -27,19 +27,14 @@ import {
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Globe, Loader } from "lucide-react";
+import { LanguageProvider, useLanguage } from "@/context/language-context";
 
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
   const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
   const router = useRouter();
 
   useEffect(() => {
-    // In a real app, you would fetch this from your backend.
-    // We'll simulate it with localStorage for this prototype.
     const subscriptionStatus = localStorage.getItem('subscription_status');
     if (subscriptionStatus !== 'active') {
       router.push('/subscriptions');
@@ -80,11 +75,24 @@ export default function DashboardLayout({
   );
 }
 
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <LanguageProvider>
+      <DashboardLayoutContent>{children}</DashboardLayoutContent>
+    </LanguageProvider>
+  );
+}
+
 function UserMenu() {
   const router = useRouter();
+  const { setLanguage } = useLanguage();
   
   const handleLogout = () => {
-    // Simulate logout and clearing subscription
     localStorage.removeItem('subscription_status');
     router.push('/');
   }
@@ -119,9 +127,9 @@ function UserMenu() {
             </DropdownMenuSubTrigger>
             <DropdownMenuPortal>
                 <DropdownMenuSubContent>
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>मराठी (Marathi)</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => setLanguage('hi')}>हिंदी (Hindi)</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => setLanguage('mr')}>मराठी (Marathi)</DropdownMenuItem>
                 </DropdownMenuSubContent>
             </DropdownMenuPortal>
         </DropdownMenuSub>

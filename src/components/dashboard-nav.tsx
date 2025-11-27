@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -18,55 +19,57 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
-
-const navItems = [
-  {
-    href: "/dashboard",
-    icon: <LayoutDashboard />,
-    label: "Dashboard",
-  },
-  {
-    href: "/dashboard/purchase/new",
-    icon: <Sprout />,
-    label: "New Purchase",
-  },
-  {
-    href: "/dashboard/sales/new",
-    icon: <Tag />,
-    label: "New Sale",
-  },
-  {
-    href: "/dashboard/pauti-upload",
-    icon: <UploadCloud />,
-    label: "Upload PAUTI",
-  },
-  {
-    href: "/dashboard/analytics",
-    icon: <BarChartBig />,
-    label: "Analytics",
-  },
-  {
-    href: "/dashboard/history",
-    icon: <History />,
-    label: "History",
-  },
-];
-
-const secondaryNavItems = [
-    {
-    href: "/subscriptions",
-    icon: <Gem />,
-    label: "Subscriptions",
-  },
-  {
-    href: "/settings",
-    icon: <Settings />,
-    label: "Settings",
-  },
-];
+import { useTranslation } from "@/context/language-context";
 
 export function DashboardNav() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const navItems = [
+    {
+      href: "/dashboard",
+      icon: <LayoutDashboard />,
+      label: t('dashboard'),
+    },
+    {
+      href: "/dashboard/purchase/new",
+      icon: <Sprout />,
+      label: t('newPurchase'),
+    },
+    {
+      href: "/dashboard/sales/new",
+      icon: <Tag />,
+      label: t('newSale'),
+    },
+    {
+      href: "/dashboard/pauti-upload",
+      icon: <UploadCloud />,
+      label: t('uploadPauti'),
+    },
+    {
+      href: "/dashboard/analytics",
+      icon: <BarChartBig />,
+      label: t('analytics'),
+    },
+    {
+      href: "/dashboard/history",
+      icon: <History />,
+      label: t('history'),
+    },
+  ];
+
+  const secondaryNavItems = [
+      {
+      href: "/subscriptions",
+      icon: <Gem />,
+      label: t('subscriptions'),
+    },
+    {
+      href: "/settings",
+      icon: <Settings />,
+      label: t('settings'),
+    },
+  ];
 
   return (
     <div className="flex flex-col h-full">
