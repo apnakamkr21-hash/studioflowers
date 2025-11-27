@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle, Leaf, Zap, BrainCircuit } from "lucide-react";
+import { ArrowRight, CheckCircle, Leaf, Zap, BrainCircuit, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -10,6 +10,11 @@ export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === "hero-flowers");
 
   const features = [
+    {
+      icon: <Star className="w-6 h-6 text-primary" />,
+      title: "New Feature",
+      description: "Describe the new feature here.",
+    },
     {
       icon: <Zap className="w-6 h-6 text-primary" />,
       title: "Digital PAUTI",
